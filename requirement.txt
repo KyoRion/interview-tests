@@ -1,0 +1,198 @@
+Assignment for Full-Stack Web Developer: Team Task Manager Application
+First Round Assignment – Full-Stack Web Developer (Laravel / Vue 3)
+1. Goal
+Build a small “Team Task Manager” application.
+Tech stack:
+Backend: Laravel 11, PHP 8.3, MySQL 8
+Frontend: Vue 3 SPA with Vuetify 3 and TypeScript
+API: JSON REST
+Auth: Simple login with role-based access:
+admin – can manage all tasks
+user – can manage only their own tasks
+Please focus on clean, maintainable code, sensible architecture, and clear documentation,
+rather than feature completeness.
+2. What to Deliver
+Please provide:
+1. A Git repository link containing:
+The Laravel backend project
+The Vue 3 frontend project
+(You can keep frontend in a 
+frontend/ subfolder of the same repo if you prefer.)
+2. A short README that includes:
+How to set up and run the backend and frontend
+Any assumptions or simplifications you made
+How to log in (test users, passwords, or seeding instructions)
+You do not need to host the app anywhere; local setup is fine as long as itʼs documented.
+3. Scope for This Round
+We expect this to take around 2–3 hours. Itʼs okay if not everything is perfect or fully polished.
+Prioritize:
+Clear structure and naming
+Good use of framework features
+Reasonable handling of errors and edge cases
+3.1 Backend (Laravel) – Minimum Scope
+Data Model & Migrations
+Create the following database structure and Eloquent models:
+Users
+Fields:
+id
+name
+email
+password
+role (admin | user)
+Timestamps
+Relationships:
+A User has many Tasks
+Tasks
+Fields:
+id
+title
+description
+status (todo, in_progress, done)
+assigned_to (FK → users.id)
+due_date (nullable)
+Timestamps
+Relationships:
+A Task belongs to a User (assignee)
+Requirements:
+Laravel migrations for 
+users and 
+tasks
+Eloquent models 
+User and 
+Task with correct relationships
+Proper 
+$fillable / 
+$guarded usage
+Sensible constraints (e.g. enum or validation for 
+REST API Endpoints
+Implement at least the following endpoints:
+GET /api/tasks
+Returns a list of tasks
+Supports optional filters via query params:
+status
+assigned_to
+POST /api/tasks
+Creates a new task
+PUT /api/tasks/{id}
+Updates 
+title , 
+description , 
+status , foreign key for 
+assigned_to )
+status , 
+due_date , 
+assigned_to
+DELETE /api/tasks/{id}
+Deletes a task (you can choose soft or hard delete; mention your choice in the README)
+Requirements:
+Use Form Requests for validation (e.g. 
+StoreTaskRequest , 
+UpdateTaskRequest )
+Return JSON with appropriate HTTP status codes
+Handle validation and not-found errors cleanly
+(you can use API Resources if you prefer, but itʼs not required)
+Authentication & Authorization (Basic)
+Implement a simple authentication mechanism using Laravel (e.g. Sanctum or session-based)
+with:
+A way to log in and obtain a session/token
+Role-based access rules:
+admin :
+Can list, create, update, and delete all tasks
+user :
+GET /api/tasks : sees only tasks assigned to themselves
+Can create, update, and delete only their own tasks
+Use guards, middleware, policies, or gates as you prefer, but keep it clear and easy to follow.
+3.2 Frontend (Vue 3 + Vuetify + TypeScript) – Minimum Scope
+Project Setup
+Create a Vue 3 SPA using TypeScript
+Use Vuetify 3 for layout and components
+Use a router with at least these routes:
+/login
+/tasks
+Tasks List Page (
+/tasks )
+Create a Tasks List page that:
+Fetches tasks from 
+GET /api/tasks
+Displays them in a Vuetify table (
+v-data-table or 
+Title
+Assignee
+Status
+Due date
+Actions (e.g. edit/delete or at least a placeholder)
+Supports:
+Pagination (client-side or server-side)
+Filter by status (dropdown)
+Search by title (text field)
+Nice-to-have but not required:
+Colored chips for status, e.g.:
+todo = grey
+in_progress = blue
+done = green
+Loading and error states using Vuetify components
+Task Form (Create/Edit)
+v-table ) with columns:
+Implement a reusable Task Form component (e.g. 
+TaskForm.vue ) that:
+Fields:
+Title (required)
+Description (optional, textarea)
+Status (select: 
+todo , 
+in_progress , 
+done )
+Assignee (select, list of users from the API)
+Due date (Vuetify date picker)
+Behaviors:
+Create: calls 
+POST /api/tasks
+Edit: loads existing task (from API or passed-in data) and calls 
+PUT /api/tasks/{id}
+Itʼs up to you whether this form is a separate page or a dialog/modal in the tasks list.
+Simple Auth Flow
+/login page with:
+Email + password fields
+A login button that calls 
+On successful login:
+POST /api/login (or similar) in your backend
+Store the auth token/session info (e.g. local storage or a store)
+Redirect the user to 
+/tasks
+Protect routes:
+Only authenticated users can access 
+/tasks
+Show current userʼs name and role somewhere in the top bar or header
+If you simplify the backend auth logic for time reasons, just explain your assumptions in the
+README.
+4. Short Written Questions
+Please answer these in a separate 
+ANSWERS.md file or at the end of your README. Bullet
+points are fine.
+4.1 Performance & Security
+1. Performance:
+The 
+GET /api/tasks endpoint may one day need to handle 1,000,000+ tasks.
+List 5–10 bullet points describing how you would improve its performance
+(e.g. pagination strategy, indexing, eager loading, caching, query optimization, etc.).
+2. Security:
+In a few bullet points, describe how you would secure this Laravel API + Vue SPA setup.
+Mention typical threats and countermeasures (e.g. SQL injection, XSS, CSRF, token handling,
+HTTPS, etc.).
+4.2 TypeScript / Vue
+1. What are the main benefits of using TypeScript in a Vue 3 SPA?
+2. Show a small code sample of a Vue 3 component using
+<script setup lang="ts"> with strongly typed props.
+5. Timebox & Expectations
+Suggested time: about 2–3 hours for this first round.
+Itʼs acceptable if you leave out some non-critical aspects (e.g. very polished styling, full
+validation everywhere), as long as:
+The main flow works
+The code is reasonably structured and readable
+Your assumptions are documented
+If you run out of time, you can briefly explain in the README what you would do next or how
+you would improve the solution.
+6. How to Submit
+Send us:
+The Git repository URL
+Any required credentials or steps to run the project (in the README)
